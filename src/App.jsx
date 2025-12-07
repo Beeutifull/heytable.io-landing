@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import PhoneMockup from './components/PhoneMockup'
 
 function App() {
   const [scrolled, setScrolled] = useState(false)
@@ -108,26 +109,31 @@ function App() {
 
   return (
     <div className="min-h-screen bg-[#0A0A0A] text-white">
-      {/* Navbar */}
-      <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'glass py-2 sm:py-3' : 'py-3 sm:py-5'}`}>
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between">
-          <a href="/" className="text-xl sm:text-2xl font-bold tracking-tight">
+      {/* Navbar - Raycast Style */}
+      <div className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 pt-4">
+        <nav className="max-w-5xl mx-auto glass rounded-2xl border border-white/10 px-4 sm:px-6 py-3 flex items-center justify-between">
+          {/* Logo */}
+          <a href="/" className="text-xl font-bold tracking-tight flex items-center gap-2">
             <span className="text-red-500">Hey</span>Table
           </a>
 
-          {/* Desktop Menu */}
-          <div className="hidden md:flex items-center gap-6 lg:gap-8">
-            <a href="#kako-radi" className="text-sm text-gray-300 hover:text-white transition-colors">Kako radi</a>
-            <a href="#benefiti" className="text-sm text-gray-300 hover:text-white transition-colors">Benefiti</a>
-            <a href="#cene" className="text-sm text-gray-300 hover:text-white transition-colors">Cene</a>
-            <a href="#faq" className="text-sm text-gray-300 hover:text-white transition-colors">FAQ</a>
+          {/* Desktop Menu - Center */}
+          <div className="hidden md:flex items-center gap-1">
+            <a href="#kako-radi" className="text-sm text-gray-400 hover:text-white transition-colors px-4 py-2 rounded-lg hover:bg-white/5">Kako radi</a>
+            <a href="#benefiti" className="text-sm text-gray-400 hover:text-white transition-colors px-4 py-2 rounded-lg hover:bg-white/5">Benefiti</a>
+            <a href="#cene" className="text-sm text-gray-400 hover:text-white transition-colors px-4 py-2 rounded-lg hover:bg-white/5">Cene</a>
+            <a href="#faq" className="text-sm text-gray-400 hover:text-white transition-colors px-4 py-2 rounded-lg hover:bg-white/5">FAQ</a>
           </div>
 
+          {/* Right side - CTA */}
           <div className="hidden md:flex items-center gap-3">
-            <a href="https://app.heytable.io/login" className="text-sm text-gray-300 hover:text-white transition-colors px-3 py-2">
+            <a href="https://app.heytable.io/login" className="text-sm text-gray-400 hover:text-white transition-colors px-3 py-2">
               Prijava
             </a>
-            <a href="https://app.heytable.io/register" className="btn-primary !py-2.5 !px-5 !text-sm">
+            <a href="https://app.heytable.io/register" className="bg-white text-gray-900 hover:bg-gray-100 text-sm font-medium px-4 py-2 rounded-lg transition-colors flex items-center gap-2">
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
               Započni Besplatno
             </a>
           </div>
@@ -145,11 +151,11 @@ function App() {
               )}
             </svg>
           </button>
-        </div>
+        </nav>
 
         {/* Mobile Menu */}
         {mobileMenuOpen && (
-          <div className="md:hidden glass mt-2 mx-4 rounded-xl p-4">
+          <div className="md:hidden glass mt-2 rounded-xl p-4 max-w-5xl mx-auto border border-white/10">
             <div className="flex flex-col gap-1">
               <a href="#kako-radi" onClick={() => setMobileMenuOpen(false)} className="text-gray-300 hover:text-white transition-colors py-2.5 px-3 rounded-lg hover:bg-white/5">Kako radi</a>
               <a href="#benefiti" onClick={() => setMobileMenuOpen(false)} className="text-gray-300 hover:text-white transition-colors py-2.5 px-3 rounded-lg hover:bg-white/5">Benefiti</a>
@@ -157,59 +163,124 @@ function App() {
               <a href="#faq" onClick={() => setMobileMenuOpen(false)} className="text-gray-300 hover:text-white transition-colors py-2.5 px-3 rounded-lg hover:bg-white/5">FAQ</a>
               <hr className="border-white/10 my-2" />
               <a href="https://app.heytable.io/login" className="text-gray-300 hover:text-white transition-colors py-2.5 px-3 rounded-lg hover:bg-white/5">Prijava</a>
-              <a href="https://app.heytable.io/register" className="btn-primary text-center mt-2">Započni Besplatno</a>
+              <a href="https://app.heytable.io/register" className="bg-white text-gray-900 text-center font-medium py-2.5 rounded-lg mt-2">Započni Besplatno</a>
             </div>
           </div>
         )}
-      </nav>
+      </div>
 
       {/* Hero Section */}
-      <section className="min-h-[100dvh] flex items-center justify-center relative overflow-hidden pt-16 sm:pt-20">
+      <section className="relative overflow-hidden pt-20 pb-12 lg:min-h-[100dvh] lg:flex lg:items-center lg:pt-24">
         {/* Background Glow */}
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[300px] sm:w-[500px] lg:w-[600px] h-[300px] sm:h-[500px] lg:h-[600px] bg-red-500/20 rounded-full blur-[100px] sm:blur-[150px]"></div>
+        <div className="absolute top-1/4 right-1/4 w-[400px] sm:w-[600px] lg:w-[800px] h-[400px] sm:h-[600px] lg:h-[800px] bg-red-500/20 rounded-full blur-[120px] sm:blur-[180px]"></div>
+        <div className="absolute bottom-1/4 left-0 w-[300px] h-[300px] bg-red-500/10 rounded-full blur-[100px]"></div>
 
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 text-center relative z-10 py-8 sm:py-12">
-          <div className="inline-block glass-light px-3 py-1.5 sm:px-4 sm:py-2 rounded-full mb-4 sm:mb-6">
-            <span className="text-red-400 text-xs sm:text-sm font-medium">🚀 Revolucija u naručivanju</span>
-          </div>
-
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold mb-4 sm:mb-6 leading-[1.1] tracking-tight">
-            Gosti naručuju <span className="text-red-500">glasom</span>,<br className="hidden sm:block" />
-            <span className="sm:hidden"> </span>vi dobijate <span className="text-red-500">više vremena</span>
-          </h1>
-
-          <p className="text-base sm:text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-6 sm:mb-8 px-2">
-            AI-powered sistem za naručivanje koji razume srpski jezik.
-            Bez aplikacija, bez čekanja, bez greški.
-          </p>
-
-          <div className="flex flex-col sm:flex-row gap-3 justify-center mb-10 sm:mb-14 px-4 sm:px-0">
-            <a href="https://app.heytable.io/register" className="btn-primary">
-              Probaj 14 Dana Besplatno
-            </a>
-            <a href="#kako-radi" className="btn-secondary">
-              Pogledaj Demo
-            </a>
-          </div>
-
-          {/* Stats */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-3xl mx-auto">
-            {[
-              { value: "95%", label: "Tačnost AI" },
-              { value: "<3s", label: "Vreme obrade" },
-              { value: "0", label: "Instalacija" },
-              { value: "24/7", label: "Podrška" }
-            ].map((stat, i) => (
-              <div key={i} className="glass-light p-4 sm:p-5 rounded-xl sm:rounded-2xl">
-                <div className="text-2xl sm:text-3xl font-bold text-red-500 mb-0.5">{stat.value}</div>
-                <div className="text-gray-400 text-xs sm:text-sm">{stat.label}</div>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10 w-full">
+          {/* Mobile: Phone first, then content */}
+          <div className="lg:hidden">
+            {/* Phone Mockup - Mobile (with overlapping header effect) */}
+            <div className="relative flex justify-center -mt-4 mb-0">
+              <div className="relative">
+                <PhoneMockup />
+                {/* Gradient overlay at bottom for smooth fade into content */}
+                <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/80 to-transparent z-10 pointer-events-none"></div>
               </div>
-            ))}
+            </div>
+
+            {/* Text content - Mobile */}
+            <div className="text-center -mt-24 relative z-20">
+              <div className="inline-block glass-light px-3 py-1.5 rounded-full mb-4">
+                <span className="text-red-400 text-xs font-medium">🚀 Revolucija u naručivanju</span>
+              </div>
+
+              <h1 className="text-3xl sm:text-4xl font-semibold mb-4 leading-[1.1] tracking-tight">
+                Gosti naručuju <span className="text-red-500">glasom</span>,
+                <span> </span>vi dobijate <span className="text-red-500">više vremena</span>
+              </h1>
+
+              <p className="text-base sm:text-lg text-gray-400 max-w-xl mx-auto mb-6">
+                AI-powered sistem za naručivanje koji razume srpski jezik.
+                Bez aplikacija, bez čekanja, bez greški.
+              </p>
+
+              <div className="flex flex-col sm:flex-row gap-3 justify-center mb-8">
+                <a href="https://app.heytable.io/register" className="btn-primary">
+                  Probaj 14 Dana Besplatno
+                </a>
+                <a href="#kako-radi" className="btn-secondary">
+                  Pogledaj Demo
+                </a>
+              </div>
+
+              {/* Stats - Mobile */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                {[
+                  { value: "95%", label: "Tačnost AI" },
+                  { value: "<3s", label: "Vreme obrade" },
+                  { value: "0", label: "Instalacija" },
+                  { value: "24/7", label: "Podrška" }
+                ].map((stat, i) => (
+                  <div key={i} className="glass-light p-3 rounded-xl">
+                    <div className="text-xl font-bold text-red-500 mb-0.5">{stat.value}</div>
+                    <div className="text-gray-400 text-xs">{stat.label}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Desktop: Side by side layout */}
+          <div className="hidden lg:grid lg:grid-cols-2 gap-8 items-center">
+            {/* Left side - Text content */}
+            <div className="text-left">
+              <div className="inline-block glass-light px-4 py-2 rounded-full mb-6">
+                <span className="text-red-400 text-sm font-medium">🚀 Revolucija u naručivanju</span>
+              </div>
+
+              <h1 className="text-5xl xl:text-6xl font-semibold mb-6 leading-[1.1] tracking-tight">
+                Gosti naručuju <span className="text-red-500">glasom</span>,
+                <br />vi dobijate <span className="text-red-500">više vremena</span>
+              </h1>
+
+              <p className="text-lg md:text-xl text-gray-400 max-w-xl mb-8">
+                AI-powered sistem za naručivanje koji razume srpski jezik.
+                Bez aplikacija, bez čekanja, bez greški.
+              </p>
+
+              <div className="flex flex-row gap-3 mb-12">
+                <a href="https://app.heytable.io/register" className="btn-primary">
+                  Probaj 14 Dana Besplatno
+                </a>
+                <a href="#kako-radi" className="btn-secondary">
+                  Pogledaj Demo
+                </a>
+              </div>
+
+              {/* Stats */}
+              <div className="grid grid-cols-4 gap-4">
+                {[
+                  { value: "95%", label: "Tačnost AI" },
+                  { value: "<3s", label: "Vreme obrade" },
+                  { value: "0", label: "Instalacija" },
+                  { value: "24/7", label: "Podrška" }
+                ].map((stat, i) => (
+                  <div key={i} className="glass-light p-4 rounded-xl">
+                    <div className="text-2xl font-bold text-red-500 mb-0.5">{stat.value}</div>
+                    <div className="text-gray-400 text-xs">{stat.label}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Right side - Phone Mockup */}
+            <div className="relative flex justify-end">
+              <PhoneMockup />
+            </div>
           </div>
         </div>
 
         {/* Scroll Indicator */}
-        <div className="absolute bottom-6 sm:bottom-10 left-1/2 -translate-x-1/2 animate-bounce hidden sm:block">
+        <div className="absolute bottom-6 sm:bottom-10 left-1/2 -translate-x-1/2 animate-bounce hidden lg:block">
           <svg className="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
           </svg>
@@ -220,7 +291,7 @@ function App() {
       <section id="kako-radi" className="py-20 sm:py-28 lg:py-32 relative">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="text-center mb-10 sm:mb-14">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 tracking-tight">Kako <span className="text-red-500">HeyTable</span> radi?</h2>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-medium mb-3 tracking-tight">Kako <span className="text-red-500">HeyTable</span> radi?</h2>
             <p className="text-gray-400 text-sm sm:text-base max-w-xl mx-auto">
               Četiri jednostavna koraka od skeniranja do narudžbine
             </p>
@@ -249,7 +320,7 @@ function App() {
 
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="text-center mb-10 sm:mb-14">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 tracking-tight">Zašto <span className="text-red-500">HeyTable</span>?</h2>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-medium mb-3 tracking-tight">Zašto <span className="text-red-500">HeyTable</span>?</h2>
             <p className="text-gray-400 text-sm sm:text-base max-w-xl mx-auto">
               Moderno rešenje za moderne restorane
             </p>
@@ -273,7 +344,7 @@ function App() {
       <section id="cene" className="py-20 sm:py-28 lg:py-32 relative">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="text-center mb-10 sm:mb-14">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 tracking-tight">Transparentne <span className="text-red-500">cene</span></h2>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-medium mb-3 tracking-tight">Transparentne <span className="text-red-500">cene</span></h2>
             <p className="text-gray-400 text-sm sm:text-base max-w-xl mx-auto">
               Bez skrivenih troškova. Otkaži kad god želiš.
             </p>
@@ -324,7 +395,7 @@ function App() {
       <section id="faq" className="py-20 sm:py-28 lg:py-32">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="text-center mb-10 sm:mb-14">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 tracking-tight">Česta <span className="text-red-500">pitanja</span></h2>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-medium mb-3 tracking-tight">Česta <span className="text-red-500">pitanja</span></h2>
           </div>
 
           <div className="max-w-2xl mx-auto space-y-4">
@@ -362,7 +433,7 @@ function App() {
 
         <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
           <div className="glass rounded-2xl sm:rounded-3xl p-6 sm:p-10 md:p-14 text-center max-w-3xl mx-auto">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 tracking-tight">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-medium mb-4 tracking-tight">
               Spreman da revolucionišeš<br className="hidden sm:block" />
               <span className="text-red-500"> svoje poslovanje?</span>
             </h2>
