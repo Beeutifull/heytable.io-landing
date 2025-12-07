@@ -217,7 +217,7 @@ function App() {
       </section>
 
       {/* How It Works */}
-      <section id="kako-radi" className="py-16 sm:py-20 lg:py-24 relative">
+      <section id="kako-radi" className="py-20 sm:py-28 lg:py-32 relative">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="text-center mb-10 sm:mb-14">
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 tracking-tight">Kako <span className="text-red-500">HeyTable</span> radi?</h2>
@@ -226,9 +226,9 @@ function App() {
             </p>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
             {steps.map((step, i) => (
-              <div key={i} className="glass p-5 sm:p-6 rounded-2xl relative group hover:scale-[1.02] transition-transform duration-300">
+              <div key={i} className="glass p-6 sm:p-7 rounded-2xl relative group hover:scale-[1.02] transition-transform duration-300">
                 <div className="text-5xl sm:text-6xl font-bold text-red-500/10 absolute top-3 right-4">{step.number}</div>
                 <div className="relative z-10">
                   <div className="w-10 h-10 sm:w-11 sm:h-11 bg-red-500/20 rounded-lg flex items-center justify-center mb-3">
@@ -244,7 +244,7 @@ function App() {
       </section>
 
       {/* Benefits */}
-      <section id="benefiti" className="py-16 sm:py-20 lg:py-24 relative">
+      <section id="benefiti" className="py-20 sm:py-28 lg:py-32 relative">
         <div className="absolute top-1/2 right-0 w-[200px] sm:w-[300px] h-[200px] sm:h-[300px] bg-red-500/10 rounded-full blur-[80px] sm:blur-[120px]"></div>
 
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
@@ -255,9 +255,9 @@ function App() {
             </p>
           </div>
 
-          <div className="grid sm:grid-cols-2 gap-4 sm:gap-5 max-w-4xl mx-auto">
+          <div className="grid sm:grid-cols-2 gap-5 sm:gap-6 max-w-4xl mx-auto">
             {features.map((feature, i) => (
-              <div key={i} className="glass p-5 sm:p-6 rounded-2xl flex gap-4 items-start hover:border-red-500/30 transition-colors duration-300">
+              <div key={i} className="glass p-6 sm:p-7 rounded-2xl flex gap-4 items-start hover:border-red-500/30 transition-colors duration-300">
                 <div className="text-2xl sm:text-3xl flex-shrink-0">{feature.icon}</div>
                 <div>
                   <h3 className="text-base sm:text-lg font-semibold mb-1">{feature.title}</h3>
@@ -270,7 +270,7 @@ function App() {
       </section>
 
       {/* Pricing */}
-      <section id="cene" className="py-16 sm:py-20 lg:py-24 relative">
+      <section id="cene" className="py-20 sm:py-28 lg:py-32 relative">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="text-center mb-10 sm:mb-14">
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 tracking-tight">Transparentne <span className="text-red-500">cene</span></h2>
@@ -279,14 +279,14 @@ function App() {
             </p>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 max-w-5xl mx-auto">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 max-w-5xl mx-auto pt-4">
             {pricing.map((plan, i) => (
               <div
                 key={i}
-                className={`relative rounded-2xl p-5 sm:p-6 ${plan.popular ? 'glass border-red-500/50 sm:scale-105 order-first sm:order-none' : 'glass-light'}`}
+                className={`relative rounded-2xl p-6 sm:p-8 ${plan.popular ? 'glass border-red-500/50 sm:scale-105 order-first sm:order-none' : 'glass-light'}`}
               >
                 {plan.popular && (
-                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-red-500 text-white text-xs font-medium px-3 py-1 rounded-full">
+                  <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-red-500 text-white text-xs font-medium px-4 py-1.5 rounded-full whitespace-nowrap">
                     Najpopularniji
                   </div>
                 )}
@@ -321,13 +321,13 @@ function App() {
       </section>
 
       {/* FAQ */}
-      <section id="faq" className="py-16 sm:py-20 lg:py-24">
+      <section id="faq" className="py-20 sm:py-28 lg:py-32">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="text-center mb-10 sm:mb-14">
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 tracking-tight">Česta <span className="text-red-500">pitanja</span></h2>
           </div>
 
-          <div className="max-w-2xl mx-auto space-y-3">
+          <div className="max-w-2xl mx-auto space-y-4">
             {faqs.map((faq, i) => (
               <div key={i} className="glass rounded-xl overflow-hidden">
                 <button
@@ -356,7 +356,7 @@ function App() {
       </section>
 
       {/* CTA */}
-      <section className="py-16 sm:py-20 lg:py-24 relative overflow-hidden">
+      <section className="py-20 sm:py-28 lg:py-32 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-r from-red-500/10 to-transparent"></div>
         <div className="absolute top-1/2 left-1/4 w-[150px] sm:w-[250px] h-[150px] sm:h-[250px] bg-red-500/20 rounded-full blur-[60px] sm:blur-[100px]"></div>
 
