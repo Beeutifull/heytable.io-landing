@@ -5,8 +5,9 @@
 :root {
   --color-bg: #0A0A0A;
   --color-surface: #141414;
-  --color-primary: #DC2626;
-  --color-primary-light: #EF4444;
+  --color-primary: #F97316;
+  --color-primary-light: #FB923C;
+  --color-primary-dark: #EA580C;
   --color-text: #FFFFFF;
   --color-text-secondary: #A1A1A1;
   --color-border: #262626;
@@ -72,17 +73,17 @@ p {
 }
 
 /* Glow effects */
-.glow-red {
-  box-shadow: 0 0 40px rgba(220, 38, 38, 0.3);
+.glow-primary {
+  box-shadow: 0 0 40px rgba(249, 115, 22, 0.3);
 }
 
-.glow-red-subtle {
-  box-shadow: 0 0 20px rgba(220, 38, 38, 0.15);
+.glow-primary-subtle {
+  box-shadow: 0 0 20px rgba(249, 115, 22, 0.15);
 }
 
 /* Text gradient */
 .text-gradient {
-  background: linear-gradient(135deg, #DC2626 0%, #EF4444 50%, #F97316 100%);
+  background: linear-gradient(135deg, #EA580C 0%, #F97316 50%, #FB923C 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -93,7 +94,7 @@ p {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #DC2626 0%, #B91C1C 100%);
+  background: linear-gradient(135deg, #F97316 0%, #EA580C 100%);
   color: white;
   padding: 12px 24px;
   border-radius: 10px;
@@ -102,7 +103,7 @@ p {
   border: none;
   cursor: pointer;
   transition: all 0.2s ease;
-  box-shadow: 0 4px 20px rgba(220, 38, 38, 0.4);
+  box-shadow: 0 4px 20px rgba(249, 115, 22, 0.4);
   text-decoration: none;
   white-space: nowrap;
 }
@@ -117,7 +118,7 @@ p {
 
 .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 30px rgba(220, 38, 38, 0.5);
+  box-shadow: 0 8px 30px rgba(249, 115, 22, 0.5);
 }
 
 .btn-secondary {
@@ -157,8 +158,8 @@ p {
 }
 
 @keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 20px rgba(220, 38, 38, 0.3); }
-  50% { box-shadow: 0 0 40px rgba(220, 38, 38, 0.5); }
+  0%, 100% { box-shadow: 0 0 20px rgba(249, 115, 22, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(249, 115, 22, 0.5); }
 }
 
 .animate-float {
@@ -234,4 +235,49 @@ p {
 
 .animate-ping {
   animation: ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Custom Range Slider */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  background: rgba(255, 255, 255, 0.1);
+  height: 8px;
+  border-radius: 4px;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  margin-top: -4px;
+  background-color: #F97316;
+  height: 16px;
+  width: 16px;
+  border-radius: 50%;
+  box-shadow: 0 2px 10px rgba(249, 115, 22, 0.4);
+  transition: transform 0.15s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+input[type="range"]::-moz-range-track {
+  background: rgba(255, 255, 255, 0.1);
+  height: 8px;
+  border-radius: 4px;
+}
+
+input[type="range"]::-moz-range-thumb {
+  border: none;
+  background-color: #F97316;
+  height: 16px;
+  width: 16px;
+  border-radius: 50%;
+  box-shadow: 0 2px 10px rgba(249, 115, 22, 0.4);
 }

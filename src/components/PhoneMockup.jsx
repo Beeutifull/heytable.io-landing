@@ -42,7 +42,7 @@ const PhoneMockup = () => {
                 <svg className="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
                 </svg>
-                <span className="absolute -top-1 -right-1 w-4 h-4 bg-red-500 text-white text-[10px] rounded-full flex items-center justify-center font-medium">2</span>
+                <span className="absolute -top-1 -right-1 w-4 h-4 bg-orange-500 text-white text-[10px] rounded-full flex items-center justify-center font-medium">2</span>
               </div>
             </div>
           </div>
@@ -55,8 +55,8 @@ const PhoneMockup = () => {
 
               {/* Mic Button with Pulse Animation */}
               <div className="relative inline-flex items-center justify-center">
-                <div className="absolute w-20 h-20 bg-red-500/20 rounded-full animate-ping"></div>
-                <div className="relative w-16 h-16 bg-red-500 rounded-full flex items-center justify-center shadow-lg shadow-red-500/30">
+                <div className="absolute w-20 h-20 bg-orange-500/20 rounded-full animate-ping"></div>
+                <div className="relative w-16 h-16 bg-orange-500 rounded-full flex items-center justify-center shadow-lg shadow-orange-500/30">
                   <svg className="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
                   </svg>
@@ -88,7 +88,7 @@ const PhoneMockup = () => {
               </div>
 
               {/* Add to cart button */}
-              <button className="w-full mt-4 bg-red-500 text-white py-2.5 rounded-xl text-sm font-medium flex items-center justify-center gap-2">
+              <button className="w-full mt-4 bg-orange-500 text-white py-2.5 rounded-xl text-sm font-medium flex items-center justify-center gap-2">
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
                 </svg>
@@ -104,8 +104,8 @@ const PhoneMockup = () => {
                   <p className="text-sm font-medium text-white">Espresso</p>
                   <p className="text-xs text-gray-500">150 din</p>
                 </div>
-                <div className="w-8 h-8 bg-red-500/20 rounded-full flex items-center justify-center">
-                  <svg className="w-4 h-4 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div className="w-8 h-8 bg-orange-500/20 rounded-full flex items-center justify-center">
+                  <svg className="w-4 h-4 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
                   </svg>
                 </div>
@@ -119,7 +119,7 @@ const PhoneMockup = () => {
       </div>
 
       {/* Decorative Glow */}
-      <div className="absolute -inset-10 bg-red-500/20 blur-3xl rounded-full -z-10"></div>
+      <div className="absolute -inset-10 bg-orange-500/20 blur-3xl rounded-full -z-10"></div>
     </div>
   )
 }
