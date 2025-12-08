@@ -221,9 +221,15 @@ function App() {
 
       {/* Hero Section */}
       <section className="relative overflow-hidden pt-20 pb-12 lg:min-h-[100dvh] lg:flex lg:items-center lg:pt-24">
+        {/* Grid Pattern */}
+        <div className="absolute inset-0 grid-pattern opacity-50"></div>
+
         {/* Background Glow */}
         <div className="absolute top-1/4 right-1/4 w-[400px] sm:w-[600px] lg:w-[800px] h-[400px] sm:h-[600px] lg:h-[800px] bg-orange-500/20 rounded-full blur-[120px] sm:blur-[180px]"></div>
         <div className="absolute bottom-1/4 left-0 w-[300px] h-[300px] bg-orange-500/10 rounded-full blur-[100px]"></div>
+
+        {/* Gradient fade at bottom of grid */}
+        <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-[#0A0A0A] to-transparent"></div>
 
         <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10 w-full">
           {/* Mobile: Phone first, then content */}
@@ -322,9 +328,60 @@ function App() {
               </div>
             </div>
 
-            {/* Right side - Phone Mockup */}
+            {/* Right side - Phone Mockup with Floating Cards */}
             <div className="relative flex justify-end">
               <PhoneMockup />
+
+              {/* Floating Notification Cards - Hidden on smaller screens */}
+              {/* Card 1: Nova narudžbina - Top Left */}
+              <div className="hidden xl:block absolute left-0 top-8 animate-float-slow">
+                <div className="glass p-4 rounded-xl shadow-2xl border border-white/10 w-56">
+                  <div className="flex items-center gap-3 mb-2">
+                    <div className="w-9 h-9 bg-orange-500/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                      <svg className="w-4 h-4 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                      </svg>
+                    </div>
+                    <div>
+                      <p className="text-white text-sm font-medium">Nova narudžbina</p>
+                      <p className="text-gray-500 text-xs">Sto 5 • upravo sada</p>
+                    </div>
+                  </div>
+                  <p className="text-gray-400 text-xs">2x Kapućino, 1x Torta</p>
+                </div>
+              </div>
+
+              {/* Card 2: +750 RSD - Bottom Left */}
+              <div className="hidden xl:block absolute left-24 bottom-24 animate-float-medium" style={{ animationDelay: '1s' }}>
+                <div className="glass p-3 px-4 rounded-xl shadow-2xl border border-white/10">
+                  <div className="flex items-center gap-2">
+                    <div className="w-6 h-6 bg-green-500/20 rounded-full flex items-center justify-center flex-shrink-0">
+                      <svg className="w-3 h-3 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                        <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                      </svg>
+                    </div>
+                    <p className="text-green-400 text-sm font-medium">+750 RSD</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Card 3: AI obrađuje - Top Right */}
+              <div className="hidden xl:block absolute -right-32 top-32 animate-float-fast" style={{ animationDelay: '2s' }}>
+                <div className="glass p-3 px-4 rounded-xl shadow-2xl border border-white/10">
+                  <div className="flex items-center gap-2">
+                    <div className="w-2 h-2 bg-orange-500 rounded-full animate-pulse"></div>
+                    <p className="text-gray-300 text-xs font-medium">AI obrađuje...</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Card 4: Vreme obrade - Middle Right */}
+              <div className="hidden xl:block absolute -right-36 top-1/2 -translate-y-1/2 animate-float-medium" style={{ animationDelay: '0.5s' }}>
+                <div className="glass p-3 px-4 rounded-xl shadow-2xl border border-white/10">
+                  <p className="text-gray-500 text-xs mb-1">Vreme obrade</p>
+                  <p className="text-white text-lg font-bold">2.1<span className="text-sm font-normal text-gray-400">s</span></p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
